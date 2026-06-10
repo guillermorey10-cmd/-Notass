@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agenda Visual</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="hero-title">
+      <div class="badge">Agenda</div>
+      <h1>Notas visuales</h1>
+      <p>Organiza tus notas por trabajo y ocio con calendario, tarjetas y estadísticas.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <h2>Nueva nota</h2>
+        <span>Rápida y clara</span>
+      </div>
+      <form id="noteForm">
+        <label>Descripción
+          <textarea id="desc" rows="4" placeholder="Describe tu idea, tarea o recordatorio..." required></textarea>
+        </label>
+        <div class="row">
+          <label>Fecha<input id="date" type="date" required></label>
+          <label>Categoría
+            <select id="category">
+              <option value="Trabajo">Trabajo</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Personal">Personal</option>
+              <option value="Urgente">Urgente</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="addBtn" type="submit" class="btn primary">Guardar nota</button>
+          <button id="clearBtn" type="button" class="btn">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel summary-panel">
+      <div class="stats-grid">
+        <article class="stat-card card-blue">
+          <span class="stat-label">Notas totales</span>
+          <strong id="totalNotes">0</strong>
+        </article>
+        <article class="stat-card card-green">
+          <span class="stat-label">Trabajo</span>
+          <strong id="workNotes">0</strong>
+        </article>
+        <article class="stat-card card-orange">
+          <span class="stat-label">Ocio</span>
+          <strong id="leisureNotes">0</strong>
+        </article>
+        <article class="stat-card card-purple">
+          <span class="stat-label">Este mes</span>
+          <strong id="monthNotes">0</strong>
+        </article>
+      </div>
+
+      <div class="card chart-card">
+        <div class="panel-head">
+          <h3>Distribución por categoría</h3>
+          <span>Visual rápido</span>
+        </div>
+        <canvas id="categoryChart" aria-label="Notas por categoría" role="img"></canvas>
+      </div>
+
+      <div class="card calendar-card">
+        <div class="panel-head">
+          <div>
+            <h3>Calendario</h3>
+            <span>Notas por día</span>
+          </div>
+          <div class="month-nav">
+            <button id="prevMonth" type="button" aria-label="Mes anterior">‹</button>
+            <div id="monthLabel"></div>
+            <button id="nextMonth" type="button" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+        <div class="week-days">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="panel-head list-header">
+        <div>
+          <h2>Notas recientes</h2>
+          <p id="activeFilter">Filtro: todos los temas</p>
+        </div>
+        <div class="filter-row">
+          <label>Categoría
+            <select id="categoryFilter">
+              <option value="Todos">Todos</option>
+              <option value="Trabajo">Trabajo</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Personal">Personal</option>
+              <option value="Urgente">Urgente</option>
+            </select>
+          </label>
+          <button id="clearFilter" type="button" class="btn small">Borrar filtro</button>
+        </div>
+      </div>
+      <ul id="notesList" class="notes-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">Tu agenda local con calendario gráfico y notas guardadas en el navegador.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
